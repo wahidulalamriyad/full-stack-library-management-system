@@ -1,0 +1,1124 @@
+/* =====================================================================
+   BookNest Library Management System  -  style.css
+   ---------------------------------------------------------------------
+   One external style sheet for every page, linked in partials/header.php
+   (Week 04). There are no inline styles in the views.
+
+     1. Page defaults                   7. Badges and messages
+     2. Header, navigation, footer      8. Pop-up (Exercise 3)
+     3. Layout: container, row, card    9. Dashboards
+     4. Forms                          10. Home page
+     5. Buttons                        11. Login, register, error pages
+     6. Tables and search bars         12. Small screens
+
+   Colours of the project
+     #1B1F3B dark blue    #663399 purple    #C9A7F5 light purple
+     #C62828 red / admin  #1565C0 blue / librarian
+     #2E7D32 green / student                #C75000 orange / visitor
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. PAGE DEFAULTS
+   border-box: width includes padding and border (the box model)
+   --------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;          /* links such as #contact glide down */
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333333;
+  background-color: #F4F2F8;
+
+  /* A column that is at least as high as the screen: the footer stays at the bottom */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.3;
+  color: #1B1F3B;
+}
+
+a {
+  color: #663399;
+}
+
+a:hover {
+  color: #7B4DB5;
+}
+
+/* Hidden at first. JavaScript shows the element with element.style.display */
+.hidden {
+  display: none;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #6B6478;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. HEADER, NAVIGATION BAR AND FOOTER
+   --------------------------------------------------------------------- */
+.header {
+  background-color: #1B1F3B;
+  color: white;
+  padding: 14px 24px;
+  display: flex;                    /* logo on the left, user on the right */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #C9A7F5;
+}
+
+.logo:hover {
+  color: white;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.profile-link {
+  color: white;
+}
+
+.profile-link:hover {
+  color: #C9A7F5;
+}
+
+/* Exercise 2: the bar stays on top while the page scrolls */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: #2B2F55;
+  padding: 0 16px;
+  white-space: nowrap;
+  overflow-x: auto;                 /* on a phone the menu scrolls sideways */
+}
+
+.topnav a {
+  display: inline-block;
+  padding: 14px 16px;
+  color: #F2F2F2;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: background-color 0.3s;
+}
+
+.topnav a:hover,
+.topnav a.active {
+  background-color: #3D4270;
+  color: white;
+}
+
+.topnav a.active {
+  border-bottom-color: #C9A7F5;
+}
+
+.footer {
+  background-color: #1B1F3B;
+  color: #BBB6CC;
+  text-align: center;
+  padding: 16px;
+  margin-top: 30px;
+  font-size: 0.88rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. LAYOUT: CONTAINER, ROWS AND CARDS
+   --------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;                   /* centred */
+  padding: 26px 16px;
+  flex: 1;                          /* takes the free height above the footer */
+}
+
+.page-title {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  color: #6B6478;
+  margin-bottom: 20px;
+}
+
+/* Exercise 1: rounded corners and a soft shadow */
+.card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #EEEAF5;
+}
+
+/* Columns side by side. They wrap below each other when there is no room. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.col {
+  flex: 1;
+  min-width: 300px;
+}
+
+.col-wide {
+  flex: 2;
+  min-width: 300px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. FORMS
+   A <fieldset> with a <legend>, and a table that lines up the labels
+   and the fields (the registration form of Week 02)
+   --------------------------------------------------------------------- */
+fieldset {
+  border: 1px solid #D8D0E8;
+  border-radius: 8px;
+  padding: 10px 16px 14px 16px;
+  margin-bottom: 16px;
+  min-width: 0;                     /* lets the box become smaller than a long <select> */
+}
+
+legend {
+  font-weight: bold;
+  color: #663399;
+  padding: 0 8px;
+}
+
+.form-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.form-table td {
+  padding: 6px 4px;
+  vertical-align: top;
+}
+
+.form-table td:first-child {
+  width: 34%;
+  padding-top: 14px;
+  font-weight: 600;
+  color: #444444;
+}
+
+/* In a narrow column the label stands above its field */
+.row .form-table td {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+
+.row .form-table td:first-child {
+  padding-top: 6px;
+}
+
+label {
+  font-weight: 600;
+  color: #444444;
+}
+
+/* The text next to a radio button or a checkbox */
+.option-label {
+  display: inline-block;
+  font-weight: normal;
+  margin: 4px 14px 4px 0;
+  cursor: pointer;
+}
+
+/* The same, but every option on its own line */
+.option-row {
+  display: block;
+  font-weight: normal;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #C8C3D4;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #333333;
+  background-color: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #8E6CC8;
+}
+
+select:disabled {
+  background-color: #EEEAF5;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #663399;
+  margin-right: 2px;
+}
+
+/* The message beside a field. PHP and JavaScript write into the same element. */
+.error {
+  display: block;
+  color: #C62828;
+  font-size: 0.85rem;
+  min-height: 1.2em;                /* keeps its place, so the form does not jump */
+}
+
+/* A dashed box for previews and results */
+.result-box {
+  background-color: #F7F3FC;
+  border: 2px dashed #C9A7F5;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+
+.result-box .big {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #663399;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. BUTTONS
+   --------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #663399;
+  color: white;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #7B4DB5;
+  color: white;
+}
+
+.btn:focus {
+  outline: 3px solid orange;        /* visible for people who use the keyboard */
+}
+
+.btn:disabled {
+  background-color: #BBBBBB;
+  cursor: not-allowed;
+}
+
+.btn-secondary       { background-color: #6C757D; }
+.btn-secondary:hover { background-color: #5A6268; }
+.btn-success         { background-color: #2E7D32; }
+.btn-success:hover   { background-color: #35853A; }
+.btn-danger          { background-color: #C62828; }
+.btn-danger:hover    { background-color: #D32F2F; }
+
+.btn-light {
+  background-color: white;
+  color: #1B1F3B;
+}
+
+.btn-light:hover {
+  background-color: #EEEAF5;
+  color: #1B1F3B;
+}
+
+.btn-small {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-block {
+  width: 100%;
+  padding: 11px;
+  font-size: 1rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. TABLES AND SEARCH BARS
+   --------------------------------------------------------------------- */
+.table-wrapper {
+  overflow-x: auto;                 /* a wide table scrolls inside its card */
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table th {
+  background-color: #663399;
+  color: white;
+  text-align: left;
+  padding: 10px;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #EEEAF5;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #FAF8FD;
+}
+
+.data-table tbody tr:hover {
+  background-color: #F0EAFA;
+}
+
+/* Ids, dates and buttons stay on one line */
+.data-table td:first-child,
+.data-table td:last-child,
+.data-table td.date {
+  white-space: nowrap;
+}
+
+/* The librarian's reply is a longer text, so this last column may wrap */
+.data-table td.answer {
+  white-space: normal;
+  min-width: 260px;
+}
+
+.data-table td .btn {
+  margin: 2px 4px 2px 0;
+}
+
+.data-table td input[type="text"] {
+  margin-bottom: 4px;
+}
+
+/* Today's row in the timetable */
+.data-table tbody tr.today {
+  background-color: #EADDFB;
+  font-weight: bold;
+}
+
+.empty-row {
+  text-align: center;
+  color: #6B6478;
+  padding: 20px;
+}
+
+/* The home page shows a part of a long catalogue; the rest scrolls */
+.scroll-table {
+  max-height: 490px;
+  overflow-y: auto;
+}
+
+.scroll-table th {
+  position: sticky;
+  top: 0;
+}
+
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.search-bar input[type="text"],
+.search-bar input[type="date"],
+.search-bar select {
+  flex: 1;
+  min-width: 150px;
+}
+
+.search-bar input[type="text"] {
+  flex: 2;
+  min-width: 220px;
+}
+
+.search-bar select {
+  max-width: 340px;
+}
+
+.result-count {
+  font-size: 0.85rem;
+  color: #6B6478;
+  margin-bottom: 8px;
+}
+
+/* A hint below a table needs some space above it */
+.table-hint {
+  margin: 12px 0 4px 0;
+}
+
+.table-hint + form {
+  margin-top: 14px;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. BADGES AND MESSAGES
+   --------------------------------------------------------------------- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: white;
+  background-color: #6C757D;
+  white-space: nowrap;
+}
+
+.badge.admin,     .badge.red    { background-color: #C62828; }
+.badge.librarian, .badge.blue   { background-color: #1565C0; }
+.badge.student,   .badge.green  { background-color: #2E7D32; }
+.badge.visitor,   .badge.orange { background-color: #C75000; }
+.badge.grey                     { background-color: #6C757D; }
+
+.message {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-left: 5px solid;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.message.success {
+  background-color: #E8F5E9;
+  border-color: #2E7D32;
+  color: #1B5E20;
+}
+
+.message.error {
+  background-color: #FFEBEE;
+  border-color: #C62828;
+  color: #B71C1C;
+}
+
+.message.info {
+  background-color: #E3F2FD;
+  border-color: #1565C0;
+  color: #0D47A1;
+}
+
+/* Two classes, so it is stronger than .error and .message above */
+.message.hidden {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. POP-UP (Exercise 3)
+   A see-through layer covers the page. JavaScript adds the class "show".
+   --------------------------------------------------------------------- */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;                      /* above the navigation bar */
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 16px;
+}
+
+.overlay.show {
+  display: block;
+}
+
+.dialog {
+  position: relative;               /* the close button is placed inside this box */
+  max-width: 440px;
+  margin: 15vh auto 0 auto;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+}
+
+.dialog h2 {
+  font-size: 1.25rem;
+  margin: 0 30px 8px 0;
+}
+
+.dialog p {
+  margin-bottom: 18px;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: #EEEAF5;
+  color: #1B1F3B;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. DASHBOARDS
+   --------------------------------------------------------------------- */
+
+/* Admin: statistics */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));    /* as many columns as fit */
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background-color: white;
+  border-left: 6px solid #663399;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 16px 18px;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #1B1F3B;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #6B6478;
+}
+
+/* Bar chart: js/statistics.js sets the width of every bar */
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.bar-label {
+  width: 145px;
+  font-size: 0.9rem;
+}
+
+.bar-track {
+  flex: 1;
+  height: 18px;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background-color: #663399;
+  border-radius: 0 4px 4px 0;
+  transition: width 0.6s;
+}
+
+.bar-value {
+  width: 46px;
+  text-align: right;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* Admin: activity log (the notice board of Exercise 4) */
+.notice-board {
+  height: 440px;
+  overflow-y: auto;
+  border: 1px solid #EEEAF5;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: #FCFBFE;
+}
+
+.log-item {
+  background-color: white;
+  border-left: 5px solid #663399;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.log-item.security { border-left-color: #C62828; }
+.log-item.loan     { border-left-color: #1565C0; }
+.log-item.user     { border-left-color: #2E7D32; }
+.log-item.pass     { border-left-color: #C75000; }
+
+.log-time {
+  font-size: 0.8rem;
+  color: #6B6478;
+}
+
+/* Student: reminder cards */
+.reminder {
+  border-left: 8px solid #2E7D32;
+  border-radius: 10px;
+  background-color: #F1F8F1;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.reminder.soon {
+  border-left-color: #C75000;
+  background-color: #FFF3E0;
+}
+
+.reminder.late {
+  border-left-color: #C62828;
+  background-color: #FFEBEE;
+}
+
+.late-text,
+.librarian-note {
+  color: #B71C1C;
+}
+
+.librarian-note {
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+
+/* Student: reading goal. js/goal.js sets the width and the colour. */
+.progress-track {
+  background-color: #EEEAF5;
+  border-radius: 14px;
+  height: 28px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  min-width: 44px;                  /* room for the text "0%" */
+  background-color: #2E7D32;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: bold;
+  line-height: 28px;
+  text-align: center;
+  transition: width 0.6s;
+}
+
+.read-list {
+  list-style: none;
+  margin: 12px 0 18px 0;
+}
+
+.read-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  border-bottom: 1px solid #EEEAF5;
+}
+
+.read-list li span:first-child {
+  flex: 1;                          /* the title takes the free space */
+}
+
+.read-list li.empty-row {
+  display: block;
+  padding: 20px;
+}
+
+/* Visitor: section finder */
+.floor {
+  border: 2px solid #D8D0E8;
+  border-radius: 8px;
+  background-color: #FAF8FD;
+  padding: 16px;
+  margin-bottom: 8px;
+  transition: background-color 0.4s, transform 0.4s;
+}
+
+.floor.here {
+  background-color: #663399;
+  border-color: #663399;
+  color: white;
+  transform: scale(1.03);
+}
+
+.plain-list {
+  margin-left: 20px;
+}
+
+
+/* ---------------------------------------------------------------------
+   10. HOME PAGE
+   --------------------------------------------------------------------- */
+.hero {
+  background-color: #1B1F3B;
+  color: #D9D4E8;
+  text-align: center;
+  padding: 54px 20px 44px 20px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  font-size: 1.12rem;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.hero a {
+  color: #C9A7F5;
+}
+
+.hero a:hover {
+  color: white;
+}
+
+.hero-search {
+  max-width: 680px;
+  margin: 24px auto 12px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-search input[type="text"] {
+  flex: 3;
+  min-width: 220px;
+  padding: 13px 16px;
+  font-size: 1rem;
+  border: none;
+}
+
+.hero-search select {
+  flex: 1;
+  min-width: 170px;
+  border: none;
+}
+
+.hero .hero-note {
+  font-size: 0.9rem;
+}
+
+.home-section {
+  padding: 26px 0 10px 0;
+  scroll-margin-top: 50px;          /* the sticky bar must not cover the heading */
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.section-heading p {
+  color: #6B6478;
+}
+
+.feature-strip,
+.role-grid,
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.feature {
+  text-align: center;
+  padding: 16px;
+}
+
+.feature-icon {
+  display: inline-block;
+  width: 52px;
+  height: 52px;
+  line-height: 52px;
+  border-radius: 50%;
+  background-color: #EADDFB;
+  color: #663399;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.role-card {
+  background-color: white;
+  border-top: 6px solid #663399;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 20px 22px 22px 22px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.role-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.role-card.admin     { border-top-color: #C62828; }
+.role-card.librarian { border-top-color: #1565C0; }
+.role-card.student   { border-top-color: #2E7D32; }
+.role-card.visitor   { border-top-color: #C75000; }
+
+.role-card h3 {
+  margin: 8px 0;
+}
+
+.role-card ul {
+  margin: 0 0 16px 20px;
+  font-size: 0.94rem;
+}
+
+.steps {
+  margin-top: 34px;
+}
+
+.step {
+  position: relative;               /* the number is placed relative to this box */
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 32px 20px 20px 20px;
+}
+
+.step-number {
+  position: absolute;
+  top: -18px;
+  left: 20px;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  background-color: #663399;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.contact-table {
+  margin: 12px 0;
+  border-collapse: collapse;
+}
+
+.contact-table td {
+  padding: 5px 12px 5px 0;
+  vertical-align: top;
+}
+
+.contact-table td:first-child {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.cta-band {
+  background-color: #663399;
+  color: white;
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.cta-band h2 {
+  color: white;
+}
+
+.cta-band p {
+  margin-bottom: 14px;
+}
+
+.cta-band .btn {
+  margin: 4px;
+}
+
+
+/* ---------------------------------------------------------------------
+   11. LOGIN, REGISTER AND ERROR PAGES
+   --------------------------------------------------------------------- */
+.auth-box {
+  max-width: 520px;
+  margin: 10px auto;
+}
+
+.auth-box.wide {
+  max-width: 740px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.demo-accounts {
+  margin: 10px 0;
+  border-collapse: collapse;
+}
+
+.demo-accounts td {
+  padding: 4px 16px 4px 0;
+}
+
+/* Three big cards. Each one is a <label> around a radio button, so a click anywhere on it chooses the type. */
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.type-option {
+  border: 2px solid #D8D0E8;
+  border-radius: 10px;
+  background-color: white;
+  padding: 14px;
+  font-weight: normal;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.type-option:hover {
+  border-color: #8E6CC8;
+}
+
+.type-option.selected {
+  border-color: #663399;
+  background-color: #F3ECFC;
+}
+
+.type-option strong {
+  font-size: 1.05rem;
+  color: #1B1F3B;
+}
+
+.type-option .hint {
+  display: block;
+  margin-top: 4px;
+}
+
+.error-card {
+  text-align: center;
+  padding: 34px 24px;
+}
+
+.error-code {
+  font-size: 3.4rem;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #663399;
+}
+
+.error-card .hint {
+  margin-bottom: 18px;
+}
+
+
+/* ---------------------------------------------------------------------
+   12. SMALL SCREENS
+   These rules are used only when the window is 600px wide or less
+   --------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .header {
+    padding: 12px 16px;
+  }
+
+  .topnav {
+    padding: 0;
+  }
+
+  .topnav a {
+    padding: 12px;
+  }
+
+  .hero {
+    padding: 34px 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  /* The label stands above its field, also on Login and Register */
+  .form-table td,
+  .form-table td:first-child {
+    display: block;
+    width: 100%;
+    padding: 2px 0;
+  }
+
+  .form-table td:empty {
+    display: none;
+  }
+
+  .bar-label {
+    width: 110px;
+  }
+}
